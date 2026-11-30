@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Developer {
-    private long id;
+    private Long id;
     private String firstName;
     private String lastName;
     private String email;
@@ -21,8 +21,9 @@ public class Developer {
 
     public  Developer(){
         this.createdAt = LocalDateTime.now();
+        this.skills = new ArrayList<>();
     }
-    public Developer(long id, String firstName, String lastName, String email) {
+    public Developer(Long id, String firstName, String lastName, String email) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -30,11 +31,11 @@ public class Developer {
         skills = new ArrayList<>();
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -107,10 +108,7 @@ public class Developer {
     }
 
     public void setSkills(List<String> skills) {
-        if(skills == null){
-            skills = new ArrayList<>();
-        }
-        this.skills.addAll(skills);
+       this.skills = skills == null ? new ArrayList<>() : new ArrayList<>(skills);
     }
 
     public String getOrganisation() {
@@ -119,6 +117,14 @@ public class Developer {
 
     public void setOrganisation(String organisation) {
         this.organisation = organisation;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 
 }

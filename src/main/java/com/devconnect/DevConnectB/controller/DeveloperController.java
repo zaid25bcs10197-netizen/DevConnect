@@ -7,7 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-
+import java.util.Map;
 
 
 @RestController
@@ -63,7 +63,12 @@ public class DeveloperController {
               return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
           }
           return ResponseEntity.ok(newDeveloper);
+    }
 
+    @PatchMapping("/{id}")
+    public ResponseEntity<Developer> updateDeveloper(@PathVariable Long developerId, Map<String,Object>updateValues){
+
+        return ResponseEntity.ok(developerService.updateDeveloper(developerId,updateValues));
     }
 
 }

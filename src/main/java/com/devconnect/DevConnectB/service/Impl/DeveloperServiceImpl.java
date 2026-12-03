@@ -1,9 +1,7 @@
 package com.devconnect.DevConnectB.service.Impl;
-
 import com.devconnect.DevConnectB.model.Developer;
 import com.devconnect.DevConnectB.service.DeveloperService;
 import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -55,14 +53,19 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public Developer replaceDeveloper(long id, Developer newDeveloper) {
-        if(!developerStore.containsKey(id)){
+    public Developer replaceDeveloper(long developerId, Developer newDeveloper) {
+        if(!developerStore.containsKey(developerId)){
            return null;
         }
-        developerStore.remove(id);
-        newDeveloper.setId(id);
-        developerStore.put(id,newDeveloper);
+        developerStore.remove(developerId);
+        newDeveloper.setId(developerId);
+        developerStore.put(developerId,newDeveloper);
 
         return newDeveloper;
+    }
+
+    @Override
+    public Developer updateDeveloper(Long developerId, Map<String, Object> updatedValues) {
+        return null;
     }
 }

@@ -1,131 +1,59 @@
 package com.devconnect.DevConnectB.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "developers", uniqueConstraints = {
+        @UniqueConstraint(name = "uk_developer_email", columnNames = "email"),
+        @UniqueConstraint(name = "uk_developer_phone", columnNames = "phone")
+})
 public class Developer {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String firstName;
     private String lastName;
+    @Column(nullable = false)
     private String email;
     private String phone;
+    @Column(length = 4000)
     private String bio;
     private String city;
     private String linkedinURL;
     private String githubURL;
-    private List<String> skills;
+    @ElementCollection
+    @CollectionTable(name = "developer_skills", joinColumns = @JoinColumn(name = "developer_id"))
+    @Column(name = "skill")
+    private List<String> skills = new ArrayList<>();
     private String organisation;
-    private  LocalDateTime createdAt;
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 
-
-    public  Developer(){
-        this.createdAt = LocalDateTime.now();
-        this.skills = new ArrayList<>();
-    }
-    public Developer(Long id, String firstName, String lastName, String email) {
-        this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
-        skills = new ArrayList<>();
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getBio() {
-        return bio;
-    }
-
-    public void setBio(String bio) {
-        this.bio = bio;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
-        this.city = city;
-    }
-
-    public String getLinkedinURL() {
-        return linkedinURL;
-    }
-
-    public void setLinkedinURL(String linkedinURL) {
-        this.linkedinURL = linkedinURL;
-    }
-
-    public String getGithubURL() {
-        return githubURL;
-    }
-
-    public void setGithubURL(String githubURL) {
-        this.githubURL = githubURL;
-    }
-
-    public List<String> getSkills() {
-        return skills;
-    }
-
-    public void setSkills(List<String> skills) {
-       this.skills = skills == null ? new ArrayList<>() : new ArrayList<>(skills);
-    }
-
-    public String getOrganisation() {
-        return organisation;
-    }
-
-    public void setOrganisation(String organisation) {
-        this.organisation = organisation;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
+    @PrePersist void onCreate() { if (createdAt == null) createdAt = LocalDateTime.now(); }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String v) { firstName = v; }
+    public String getLastName() { return lastName; }
+    public void setLastName(String v) { lastName = v; }
+    public String getEmail() { return email; }
+    public void setEmail(String v) { email = v; }
+    public String getPhone() { return phone; }
+    public void setPhone(String v) { phone = v; }
+    public String getBio() { return bio; }
+    public void setBio(String v) { bio = v; }
+    public String getCity() { return city; }
+    public void setCity(String v) { city = v; }
+    public String getLinkedinURL() { return linkedinURL; }
+    public void setLinkedinURL(String v) { linkedinURL = v; }
+    public String getGithubURL() { return githubURL; }
+    public void setGithubURL(String v) { githubURL = v; }
+    public List<String> getSkills() { return skills; }
+    public void setSkills(List<String> v) { skills = v == null ? new ArrayList<>() : new ArrayList<>(v); }
+    public String getOrganisation() { return organisation; }
+    public void setOrganisation(String v) { organisation = v; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime v) { createdAt = v; }
 }
-

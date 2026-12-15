@@ -1,9 +1,11 @@
 package com.devconnect.DevConnectB.dto;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import java.util.List;
+import tools.jackson.databind.JsonNode;
 
-/** Omitted properties are unchanged; explicit JSON null clears nullable properties. */
+/**
+ * Partial-update payload for Developer.
+ * Omitted properties remain unchanged; explicit JSON null clears nullable fields (email cannot be null).
+ */
 public record DeveloperPatchRequest(JsonNode firstName, JsonNode lastName, JsonNode email, JsonNode phone,
         JsonNode bio, JsonNode city, JsonNode linkedinURL, JsonNode githubURL, JsonNode skills,
         JsonNode organisation) { }
